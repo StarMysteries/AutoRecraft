@@ -1,0 +1,53 @@
+namespace AutoRecraft;
+
+using SharpPluginLoader.Core;
+using SharpPluginLoader.Core.Memory;
+using ImGuiNET;
+
+public class AutoRecraft : IPlugin
+{
+    public string Name => "Auto Recraft";
+    public string Author => "Veekey";
+    private string _last = "";
+    private nint _slot;
+
+    public PluginData Initialize() => new PluginData();
+
+    public void OnLoad() => Log.Info("Auto Recraft loaded!");
+
+    public void OnUpdate(float deltaTime)
+    {
+        nint save = MemoryUtil.Read<nint>((nint)0x145013950);
+        nint stage = MemoryUtil.Read<nint>((nint)0x1451C42B8);
+        if (save == 0 || stage == 0) return;
+
+        int index = MemoryUtil.Read<int>(save + 0xA0);
+        nint slots = MemoryUtil.Read<nint>(save + 0xA8);
+        if (slots == 0 || index < 0 || index > 2) return;
+
+        nint slot = slots + index * 0x26CC00;
+        _slot = slot;
+        var flags = new byte[32];
+        for (int i = 0; i < 32; i++)
+            flags[i] = MemoryUtil.Read<byte>(slot + 0x1403B8 + i);
+
+        string now = $"slot={slot:X} state={MemoryUtil.Read<int>(stage + 0xD328)} " +
+             $"flags={Convert.ToHexString(flags)}";
+        if (now != _last) { Log.Info(now); _last = now; }
+    }
+
+    public void OnImGuiRender()
+    {
+        ImGui.TextWrapped(_last);
+        if (_slot == 0) return;
+
+        for (int i = -23; i <= 23; i++)
+        {
+            nint p = _slot + 0x38088 + i * 0x10;
+            int id = MemoryUtil.Read<int>(p);
+            int count = MemoryUtil.Read<int>(p + 4);
+            if (id > 0 && id < 5000 && count > 0 && count < 1000)
+                ImGui.Text($"offset={0x38088 + i * 0x10:X} id={id} count={count}");
+        }
+    }
+}

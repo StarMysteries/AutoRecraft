@@ -1,0 +1,166 @@
+Mega Potion Addresses found during quest, then consuming it:
+132269810C
+13290D5AF8
+13290D67C8
+13290D9FF8
+13290DACC8
+2094FC9778
+2094FCE2B0
+
+Mega Potion Addresses found during crafting in expedition:
+132269810C
+13290D5AF8
+13290D67C8
+13290D9FF8
+13290DACC8
+136B5039C8
+
+
+Mega Potion Addresses found during crafting in base:
+132269810C
+
+Mega Potion Addresses found during transferring from item pouch to item box in base:
+132269810C
+1363A00728
+
+AutoRecraft Logs (At Base):
+slot=1322660080 state=305 flags=9B200300C0830020490200980000000000000000000000000000000000000000
+
+AutoRecraft Logs (No Checked Auto-craft Items):
+slot=1322660080 state=108 flags=0000000000000000000000000000000000000000000000000000000000000000
+
+AutoRecraft Logs (Checked Auto-craft Items is Mega Potions):
+slot=1322660080 state=108 flags=0200000000000000000000000000000000000000000000000000000000000000
+
+AutoRecraft Logs (Checked Auto-craft Items are Mega Potions, Max Potion):
+slot=1322660080 state=108 flags=8200000000000000000000000000000000000000000000000000000000000000
+
+AutoRecraft Logs (Checked Auto-craft Items are Mega Potions, Max Potion, Dust of Life):
+slot=1322660080 state=108 flags=8220000000000000000000000000000000000000000000000000000000000000
+
+AutoRecraft Offset Logs:
+offset=38088 id=2 count=3
+offset=38098 id=3 count=2
+offset=380A8 id=4 count=1
+offset=380B8 id=6 count=5
+offset=380C8 id=7 count=10
+offset=380D8 id=21 count=5
+offset=380E8 id=1008 count=2
+offset=380F8 id=50 count=10
+offset=38108 id=52 count=10
+offset=38118 id=59 count=8
+offset=38128 id=60 count=3
+offset=38138 id=84 count=10
+offset=38148 id=76 count=2
+offset=38158 id=79 count=2
+offset=38168 id=81 count=1
+offset=38178 id=90 count=1
+offset=38188 id=91 count=1
+offset=38198 id=92 count=1
+offset=381A8 id=93 count=1
+offset=381B8 id=1 count=7
+offset=381C8 id=32 count=5
+offset=381D8 id=30 count=3
+
+offset=38088 id=2 count=3 is the Mega Potion
+offset=381B8 id=1 count=7 is the Potion
+offset=381C8 id=32 count=5 is the Honey
+
+
+
+________________________________________________________
+
+
+1st Testing with the following:
+3 Mega Potions
+3 Potion
+3 Honey
+
+Healed 1 time:
+3 Mega Potions
+2 Potion
+2 Honey
+
+Healed 2 times:
+3 Mega Potions
+1 Potion
+1 Honey
+
+Healed 3 times:
+3 Mega Potions
+0 Potion
+0 Honey
+
+Healed 4 times:
+2 Mega Potions
+0 Potion
+0 Honey
+
+2nd Testing: Auto-craft Mega Potion is unchecked, it didn't craft when I consumed it, even when I have ingredients(Potion & Honey)
+
+3rd Testing: I used my last Mega Potion, Potion, and Honey, no unexpected behavior occurred. Game & AutoRecraft still worked after restocking.
+
+4th Testing: Item bar showed the new count and stays after returning to base
+
+Ancient Forest state is 101
+Wildspire Waste state is 102
+Coral Highlands state is 103
+Rotten Vale state is 104
+Elder's Recess state is 105
+Hoarfrost Reach state is 108
+Guiding Lands state is 109
+
+Special Arena is 201
+Arena state is 202
+
+Astera Base state is 301
+Astera Gathering Hub state is 302
+Research Base state is 303
+Seliana Base state is 305
+Seliana Gathering Hub state is 306
+
+Kulve Taroth Maps(HR & MR) state is 409
+Secluded Valley state is 415
+
+________________________________________________________
+
+state=305
+Recipes loaded: 101
+Checked 1: 1 + 32 -> 1x 2 (max 10)
+Checked 7: 15 + 43 -> 1x 3 (max 2)
+Checked 13: 51 + 1007-> 1x 1008 (max 2)
+Checked 17: 1006 + 0 -> 1x 1000 (max 5)
+Checked 47: 79 + 52 -> 1x 81 (max 1)
+id=3 count=2
+id=4 count=1
+
+id=6 count=5
+id=7 count=10
+
+id=21 count=5
+id=1008 count=2
+id=50 count=10
+id=52 count=10
+id=59 count=8
+id=60 count=3
+id=84 count=10
+id=76 count=2
+id=79 count=2
+id=81 count=1
+id=90 count=1
+id=91 count=1
+id=92 count=1
+id=93 count=1
+id=30 count=3
+id=1000 count=2
+
+Checked 1: 1 + 32 -> 1x 2 (max 10) is Mega Potion
+Checked 7: 15 + 43 -> 1x 3 (max 2) is Max Potion
+Checked 13: 51 + 1007-> 1x 1008 (max 2) is Dust of Life
+Checked 17: 1006 + 0 -> 1x 1000 (max 5) is Hot Drink
+Checked 47: 79 + 52 -> 1x 81 (max 1) is Shock Trap
+
+Auto-crafted 1 of item 2
+[ 14:55:41.6898640 | SPL ] Auto-crafted 1 of item 2
+[ 14:56:33.0759350 | SPL ] Auto-crafted 1 of item 81
+[ 14:57:31.6369739 | SPL ] Auto-crafted 1 of item 1000
