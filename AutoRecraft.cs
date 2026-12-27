@@ -1,6 +1,7 @@
 ﻿using ImGuiNET;
 using SharpPluginLoader.Core;
 using SharpPluginLoader.Core.Memory;
+using System.Text;
 
 public class AutoRecraft : IPlugin
 {
@@ -12,18 +13,24 @@ public class AutoRecraft : IPlugin
 
     private const string DataFolder = "nativePC/plugins/CSharp/AutoRecraft";
     private List<Recipe> _recipes = new();
+    private string[] _names = Array.Empty<string>();
 
     private const int PouchOffset = 0x38088, PouchSlots = 24, Stride = 0x10;
     private const int BoxOffset = 0x38A10, BoxSlots = 2150;
     private const int FlagOffset = 0x1403B8;
 
-    // These are area IDs. 101, 102, 108 and 109 are confirmed.
+    // These are area IDs. 101-105, 108, 109, 201 and 202 are confirmed.
     private static readonly HashSet<int> QuestStates = new()
     {
         100, 101, 102, 103, 104, 105, 106, 107, 108, 109,
         200, 201, 202,
         403, 405, 409, 411, 412, 413, 414, 415, 416, 417
     };
+
+    // The game's own add/remove item function: (item ID, amount, 0, 0).
+    // A negative amount removes. Only valid for game revision 421810.
+    private static readonly NativeFunction<int, int, int, nint, int> GiveItem =
+        new((nint)0x1418951E0);
 
     // Pouch and box counts from the previous frame, by output item ID
     private readonly Dictionary<int, (int Pouch, int Box)> _previous = new();
@@ -43,6 +50,9 @@ public class AutoRecraft : IPlugin
         {
             Log.Error($"Could not load recipes: {e.Message}");
         }
+
+        try { _names = LoadNames(); }
+        catch (Exception e) { Log.Error($"Could not load item names: {e.Message}"); }
     }
 
     // Uses a modded file from nativePC if there is one, so other item mods still apply
@@ -81,6 +91,57 @@ public class AutoRecraft : IPlugin
         return recipes;
     }
 
+    // The text block is at the end of the file, with its size stored at byte 32
+    private static string[] LoadNames()
+    {
+        byte[] b = File.ReadAllBytes(Path.Combine(DataFolder, "item_eng.gmd"));
+        int size = BitConverter.ToInt32(b, 32);
+        return Encoding.UTF8.GetString(b, b.Length - size, size).Split('\0');
+    }
+
+    // Each item has two strings: name, then description
+    private string ItemName(int id) =>
+        id * 2 < _names.Length ? _names[id * 2] : $"Item {id}";
+
+    // The game's own item pop-up. Only valid for game revision 421810.
+    private unsafe void ShowPopup(Recipe r, int made)
+    {
+        nint ui = MemoryUtil.Read<nint>((nint)0x1451C4640);
+        if (ui == 0) return;
+
+        byte* info = stackalloc byte[0x200];
+        byte* record = stackalloc byte[0x40];
+        new Span<byte>(info, 0x200).Clear();
+        new Span<byte>(record, 0x40).Clear();
+
+        byte[] name = Encoding.UTF8.GetBytes(ItemName(r.First));
+        name.AsSpan(0, Math.Min(name.Length, 0x7F)).CopyTo(new Span<byte>(info, 0x80));
+
+        // Values copied from a vanilla auto-craft pop-up
+        *(int*)(info + 0x100) = 11;
+        *(int*)(info + 0x104) = 64;
+        *(int*)(info + 0x114) = r.First;
+        *(int*)(info + 0x118) = 4;
+        *(int*)(info + 0x120) = made;
+        *(int*)(info + 0x124) = 0;      // no ingredient left over to list
+        *(int*)(info + 0x138) = -1;
+        *(int*)(info + 0x13C) = 100;
+        *(int*)(info + 0x140) = 14;
+        *(int*)(info + 0x144) = 5;
+        *(int*)(info + 0x1F0) = 1;
+
+        // Ingredient and amount used, then the result and amount made
+        *(int*)(record + 0x00) = r.First;
+        *(int*)(record + 0x04) = made;
+        *(int*)(record + 0x08) = made;
+        *(int*)(record + 0x0C) = r.Output;
+        *(int*)(record + 0x10) = made;
+        *(int*)(record + 0x18) = 1;
+
+        new NativeAction<nint, nint, nint>((nint)0x141ADD370)
+            .Invoke(ui, (nint)info, (nint)record);
+    }
+
     public void OnUpdate(float deltaTime)
     {
         _slot = 0;
@@ -113,7 +174,10 @@ public class AutoRecraft : IPlugin
             int moved = Math.Max(0, boxCounts.GetValueOrDefault(r.Output) - old.Box);
             int used = old.Pouch - now - moved;
 
-            for (int made = 0; made < used && Craft(pouch, r); made += r.Yield) { }
+            int made = 0;
+            while (made < used && Craft(pouch, r)) made += r.Yield;
+
+            if (made > 0) ShowPopup(r, made);
         }
 
         // Record counts after all crafting, so ingredients used by crafting don't trigger more
@@ -185,13 +249,7 @@ public class AutoRecraft : IPlugin
         return 0;
     }
 
-    private static void Set(nint entry, int id, int count)
-    {
-        MemoryUtil.GetRef<int>(entry) = count > 0 ? id : 0;
-        MemoryUtil.GetRef<int>(entry + 4) = count;
-    }
-
-    private static bool Craft(nint pouch, Recipe r)
+    private static unsafe bool Craft(nint pouch, Recipe r)
     {
         nint first = Find(pouch, r.First);
         nint second = r.Second == 0 ? 0 : Find(pouch, r.Second);
@@ -204,12 +262,9 @@ public class AutoRecraft : IPlugin
             || (second != 0 && MemoryUtil.Read<int>(second + 4) == 1);
         if (!hasRoom) return false;
 
-        Set(first, r.First, MemoryUtil.Read<int>(first + 4) - 1);
-        if (second != 0) Set(second, r.Second, MemoryUtil.Read<int>(second + 4) - 1);
-
-        nint target = Find(pouch, r.Output);
-        if (target == 0) target = FindEmpty(pouch);
-        Set(target, r.Output, have + r.Yield);
+        GiveItem.Invoke(r.First, -1, 0, 0);
+        if (r.Second != 0) GiveItem.Invoke(r.Second, -1, 0, 0);
+        GiveItem.Invoke(r.Output, r.Yield, 0, 0);
 
         Log.Info($"Auto-crafted {r.Yield} of item {r.Output}");
         return true;
