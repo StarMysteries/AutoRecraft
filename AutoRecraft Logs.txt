@@ -164,3 +164,227 @@ Auto-crafted 1 of item 2
 [ 14:55:41.6898640 | SPL ] Auto-crafted 1 of item 2
 [ 14:56:33.0759350 | SPL ] Auto-crafted 1 of item 81
 [ 14:57:31.6369739 | SPL ] Auto-crafted 1 of item 1000
+
+_________________________________________________________
+
+HotDrink Item Pouch to Box:
+147809E60
+132283810C
+135F150728
+2096C19C10
+
+HotDrink Crafting:
+147809E60
+132283810C
+13EBC739C8
+2096C19C10
+
+HotDrink Consume:
+147809E60
+132283810C
+2096C19778
+2096C1E2B0
+
+After value changing in Cheat Engine, 132283810C reflected the correct changes.
+
+Subtracting 0xC from 132283810C resulted to 1322838100.
+
+1st Shift+F8:
+MonsterHunterWorld.exe+1895CA1 - 74 04                 - je MonsterHunterWorld.exe+1895CA7
+MonsterHunterWorld.exe+1895CA3 - 0FBE 58 12            - movsx ebx,byte ptr [rax+12]
+MonsterHunterWorld.exe+1895CA7 - 48 8B 45 F0           - mov rax,[rbp-10]
+MonsterHunterWorld.exe+1895CAB - 45 85 F6              - test r14d,r14d
+MonsterHunterWorld.exe+1895CAE - 7E 4F                 - jle MonsterHunterWorld.exe+1895CFF
+MonsterHunterWorld.exe+1895CB0 - 8B 55 30              - mov edx,[rbp+30]
+MonsterHunterWorld.exe+1895CB3 - 48 8B CF              - mov rcx,rdi
+MonsterHunterWorld.exe+1895CB6 - E8 95218FFF           - call MonsterHunterWorld.exe+1187E50
+MonsterHunterWorld.exe+1895CBB - 41 B0 01              - mov r8b,01 { 00000001 }
+MonsterHunterWorld.exe+1895CBE - 48 8B CF              - mov rcx,rdi
+MonsterHunterWorld.exe+1895CC1 - 44 3B F3              - cmp r14d,ebx
+MonsterHunterWorld.exe+1895CC4 - 7F 1B                 - jg MonsterHunterWorld.exe+1895CE1
+MonsterHunterWorld.exe+1895CC6 - 41 8B D6              - mov edx,r14d
+MonsterHunterWorld.exe+1895CC9 - E8 528D93FF           - call MonsterHunterWorld.exe+11CEA20
+MonsterHunterWorld.exe+1895CCE - 33 C0                 - xor eax,eax
+
+2nd Shift+F8:
+MonsterHunterWorld.exe+1895565 - 48 85 C0              - test rax,rax
+MonsterHunterWorld.exe+1895568 - 74 14                 - je MonsterHunterWorld.exe+189557E
+MonsterHunterWorld.exe+189556A - 83 78 0C 05           - cmp dword ptr [rax+0C],05 { 00000005 }
+MonsterHunterWorld.exe+189556E - 75 0E                 - jne MonsterHunterWorld.exe+189557E
+MonsterHunterWorld.exe+1895570 - 8B CB                 - mov ecx,ebx
+MonsterHunterWorld.exe+1895572 - E8 594F14FF           - call MonsterHunterWorld.exe+9DA4D0
+MonsterHunterWorld.exe+1895577 - 33 C0                 - xor eax,eax
+MonsterHunterWorld.exe+1895579 - E9 9C000000           - jmp MonsterHunterWorld.exe+189561A
+MonsterHunterWorld.exe+189557E - 4C 8B C7              - mov r8,rdi
+MonsterHunterWorld.exe+1895581 - 8B D6                 - mov edx,esi
+MonsterHunterWorld.exe+1895583 - 8B CB                 - mov ecx,ebx
+MonsterHunterWorld.exe+1895585 - 85 ED                 - test ebp,ebp
+MonsterHunterWorld.exe+1895587 - 75 33                 - jne MonsterHunterWorld.exe+18955BC
+MonsterHunterWorld.exe+1895589 - E8 A2030000           - call MonsterHunterWorld.exe+1895930
+MonsterHunterWorld.exe+189558E - 48 8B 0D ABF09203     - mov rcx,[MonsterHunterWorld.exe+51C4640] { (128DB1960) }
+
+
+
+3rd Shift+F8:
+MonsterHunterWorld.exe+18950BE - 48 8B 0D 8BE87703     - mov rcx,[MonsterHunterWorld.exe+5013950] { (137529EE0) }
+MonsterHunterWorld.exe+18950C5 - E8 E68A2F00           - call MonsterHunterWorld.exe+1B8DBB0
+MonsterHunterWorld.exe+18950CA - 8B D7                 - mov edx,edi
+MonsterHunterWorld.exe+18950CC - 48 8B CF              - mov rcx,rdi
+MonsterHunterWorld.exe+18950CF - 48 C1 E9 05           - shr rcx,05 { 00000005 }
+MonsterHunterWorld.exe+18950D3 - 83 E2 1F              - and edx,1F { 0000001F }
+MonsterHunterWorld.exe+18950D6 - 8B 84 88 986D0F00     - mov eax,[rax+rcx*4+000F6D98]
+MonsterHunterWorld.exe+18950DD - 0FA3 D0               - bt eax,edx
+MonsterHunterWorld.exe+18950E0 - 41 8B D4              - mov edx,r12d
+MonsterHunterWorld.exe+18950E3 - 8B CF                 - mov ecx,edi
+MonsterHunterWorld.exe+18950E5 - 0F93 C3               - setae bl
+MonsterHunterWorld.exe+18950E8 - 45 33 C9              - xor r9d,r9d
+MonsterHunterWorld.exe+18950EB - 45 33 C0              - xor r8d,r8d
+MonsterHunterWorld.exe+18950EE - E8 ED000000           - call MonsterHunterWorld.exe+18951E0
+MonsterHunterWorld.exe+18950F3 - 41 8B 0F              - mov ecx,[r15]
+
+
+4th Shift+F8:
+MonsterHunterWorld.exe+1898D32 - 48 89 44 24 30        - mov [rsp+30],rax
+MonsterHunterWorld.exe+1898D37 - 4C 8D 4D BF           - lea r9,[rbp-41]
+MonsterHunterWorld.exe+1898D3B - 48 8D 45 C7           - lea rax,[rbp-39]
+MonsterHunterWorld.exe+1898D3F - 48 89 75 9F           - mov [rbp-61],rsi
+MonsterHunterWorld.exe+1898D43 - 48 89 44 24 28        - mov [rsp+28],rax
+MonsterHunterWorld.exe+1898D48 - 4C 8D 45 97           - lea r8,[rbp-69]
+MonsterHunterWorld.exe+1898D4C - 48 8D 45 C3           - lea rax,[rbp-3D]
+MonsterHunterWorld.exe+1898D50 - 48 89 75 A7           - mov [rbp-59],rsi
+MonsterHunterWorld.exe+1898D54 - 48 8D 55 77           - lea rdx,[rbp+77]
+MonsterHunterWorld.exe+1898D58 - 48 89 44 24 20        - mov [rsp+20],rax
+MonsterHunterWorld.exe+1898D5D - 8B CF                 - mov ecx,edi
+MonsterHunterWorld.exe+1898D5F - 48 89 75 AF           - mov [rbp-51],rsi
+MonsterHunterWorld.exe+1898D63 - 40 88 75 B7           - mov [rbp-49],sil
+MonsterHunterWorld.exe+1898D67 - E8 94C1FFFF           - call MonsterHunterWorld.exe+1894F00
+MonsterHunterWorld.exe+1898D6C - 44 8B 7D 77           - mov r15d,[rbp+77]
+
+
+_________________________________________________________
+
+Registers:
+RAX 0000000000000004
+RBX 00000000703E3170
+RCX 0000000000000000
+RDX 00000000FFFFFFFF
+RSI 0000000000000001
+RDI 00000000000003E8
+RBP 000000010DEFF560
+RSP 000000010DEFF4F8
+R8 0000000000000000
+R9 0000000000000000
+R10 0000000143C0AC90
+R11 000000010DEFF570
+R12 0000000000000000
+R13 0000000000000004
+R14 00000000000003EE
+R15 000000010DEFF6BO
+RIP 00000001418951EO
+
+Special
+CS 0033
+SS 002B
+DS 002B
+ES 002B
+FS 0053
+GS 002B
+
+Flags
+CF 0
+PF 1
+AF 0
+ZF 1
+SF 0
+DF 0
+OF 0
+
+
+
+
+________________________________________________________
+Registers:
+RAX 0000000000000001
+RBX 00000000703E3170
+RCX 0000000000000000
+RDX 00000000FFFFFFFE
+RSI 0000000000000002
+RDI 00000000000003E8
+RBP 000000011533F560
+RSP 000000011533F4F8
+R8 0000000000000000
+R9 0000000000000000
+R10 0000000143C0AC90
+R11 000000011533F570
+R12 0000000000000000
+R13 0000000000000001
+R14 00000000000003EE
+R15 000000011533F6B0
+RIP 00000001418951E0
+
+Special
+CS 0033
+SS 002B
+DS 002B
+ES 002B
+FS 0053
+GS 002B
+
+Flags
+CF 0
+PF 1
+AF 0
+ZF 1
+SF 0
+DF 0
+OF 0
+
+________________________________________________________
+
+Registers:
+RAX 00000000000FE900
+RBX 00000000703E3100
+RCX 00000000000003E8
+RDX 0000000000000002
+RSI 0000000000000002
+RDI 00000000000003E8
+RBP 000000011593F560
+RSP 000000011593F500
+R8 0000000000000000
+R9 0000000000000000
+R10 0000000143C0AC90
+R11 000000011593F3C0
+R12 0000000000000002
+R13 0000000000000003
+R14 00000000000003EE
+R15 000000011593F6B0
+RIP 00000001418950EE
+
+Special
+CS 0033
+SS 002B
+DS 002B
+ES 002B
+FS 0053
+GS 002B
+
+Flags
+CF 0
+PF 1
+AF 0
+ZF 1
+SF 0
+DF 0
+OF 0
+
+Top line of stack panel:
+MonsterHunterWorld.exe+1898D6C - 00000000,1593F639,1593F5D0,1593F5F8,...
+
+Code:
+MonsterHunterWorld.exe+18950EE - E8 ED000000           - call MonsterHunterWorld.exe+18951E0
+
+From Code: 1418950EE
+To Code: 1418950F2
+
+_________________________________________________________
+
